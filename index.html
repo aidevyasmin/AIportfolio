@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Driven Developer | Building the Future with Neural Logic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-dark-lighter: #12121a;
+            --cyan: #00f5ff;
+            --cyan-dim: rgba(0, 245, 255, 0.1);
+            --purple: #a855f7;
+            --purple-dim: rgba(168, 85, 247, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0b0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Grid Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient Glow */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(0, 245, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: ambientPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes ambientPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 0;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: var(--cyan);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--cyan) 50%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 245, 255, 0.5);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Tech Stack Grid */
+        #tech-stack .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tech-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .tech-card:hover {
+            border-color: var(--cyan);
+            background: var(--cyan-dim);
+            transform: translateY(-5px);
+        }
+
+        .tech-card .icon {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .tech-card span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Project Gallery */
+        #projects .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            border-color: var(--purple);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.2);
+        }
+
+        .project-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--cyan-dim), var(--purple-dim));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            color: var(--text-muted);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--text-main);
+        }
+
+        /* AI Terminal */
+        #terminal {
+            padding: 5rem 0;
+        }
+
+        .terminal-window {
+            background: #0d0d14;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .terminal-header {
+            background: var(--bg-dark-lighter);
+            padding: 0.75rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .terminal-header span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-header .red { background: #ff5f57; }
+        .terminal-header .yellow { background: #febc2e; }
+        .terminal-header .green { background: #28c840; }
+
+        .terminal-title {
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .terminal-body {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .terminal-line {
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        .terminal-line .timestamp {
+            color: var(--text-muted);
+            margin-right: 1rem;
+        }
+
+        .terminal-line .prefix {
+            color: var(--cyan);
+            margin-right: 0.5rem;
+        }
+
+        .terminal-line .success { color: #28c840; }
+        .terminal-line .info { color: var(--cyan); }
+        .terminal-line .warning { color: #febc2e; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--cyan);
+            margin-left: 0.5rem;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+            padding: 4rem 0 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--text-main);
+            border-color: var(--cyan);
+            background: var(--cyan-dim);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            #projects .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">&lt;AI-Dev /&gt;</a>
+            <div class="nav-links">
+                <a href="#tech-stack">Tech Stack</a>
+                <a href="#projects">Projects</a>
+                <a href="#terminal">Terminal</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Building the Future<br>with Neural Logic</h1>
+            <p>AI-Specialized Developer crafting intelligent solutions that bridge human creativity with machine precision.</p>
+            <a href="#projects" class="cta-btn">View My Work</a>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech-stack">
+        <div class="container">
+            <h2 class="section-title fade-in">AI Tech Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-card fade-in">
+                    <span class="icon">{}</span>
+                    <span>Python</span>
+                </div>
+                <div class="tech-card fade-in">
+                    <span class="icon">🔥</span>
+                    <span>PyTorch</span>
+                </div>
+                <div class="tech-card fade-in">
+                    <span class="icon">⛓️</span>
+                    <span>LangChain</span>
+                </div>
+                <div class="tech-card fade-in">
+                    <span class="icon">🤖</span>
+                    <span>OpenAI API</span>
+                </div>
+                <div class="tech-card fade-in">
+                    <span class="icon">⚛️</span>
+                    <span>React</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Gallery -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in">Project Gallery</h2>
+            <div class="project-grid">
+                <div class="project-card fade-in">
+                    <div class="project-image">01</div>
+                    <div class="project-content">
+                        <h3>Neural Assistant</h3>
+                        <p>An intelligent chatbot powered by GPT-4 with context awareness and multi-turn conversation capabilities.</p>
+                        <a href="#" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-image">02</div>
+                    <div class="project-content">
+                        <h3>Code Vision</h3>
+                        <p>AI-powered code review tool that analyzes code quality, security vulnerabilities, and performance bottlenecks.</p>
+                        <a href="#" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-image">03</div>
+                    <div class="project-content">
+                        <h3>Data Pipeline</h3>
+                        <p>Automated ML pipeline for preprocessing, training, and deploying machine learning models at scale.</p>
+                        <a href="#" class="project-link">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Terminal -->
+    <section id="terminal">
+        <div class="container">
+            <h2 class="section-title fade-in">Live AI Terminal</h2>
+            <div class="terminal-window fade-in">
+                <div class="terminal-header">
+                    <span class="red"></span>
+                    <span class="yellow"></span>
+                    <span class="green"></span>
+                    <span class="terminal-title">ai-process.log</span>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+                    <span class="terminal-cursor"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Let's Connect</h2>
+            <div class="social-links fade-in">
+                <a href="#">
+                    <span>G</span> GitHub
+                </a>
+                <a href="#">
+                    <span>in</span> LinkedIn
+                </a>
+                <a href="#">
+                    <span>X</span> Twitter
+                </a>
+            </div>
+            <p class="copyright">© 2025 AI-Driven Developer. Built with Neural Logic.</p>
+        </div>
+    </section>
+
+    <script>
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Terminal Animation
+        const terminalLogs = [
+            { text: 'Initializing neural network...', type: 'info' },
+            { text: 'Loading model weights... [██████████] 100%', type: 'success' },
+            { text: 'Tensor processing unit connected', type: 'success' },
+            { text: 'Optimizing hyperparameters...', type: 'warning' },
+            { text: 'Attention mechanism calibrated', type: 'success' },
+            { text: 'Embedding vectors synchronized', type: 'success' },
+            { text: 'Deploying LLM inference engine...', type: 'info' },
+            { text: 'API endpoints ready on port 8000', type: 'success' },
+            { text: 'Monitoring active connections...', type: 'info' },
+            { text: 'System running optimally', type: 'success' }
+        ];
+
+        const terminalBody = document.getElementById('terminal-body');
+        let logIndex = 0;
+
+        function addTerminalLog() {
+            if (logIndex >= terminalLogs.length) {
+                logIndex = 0;
+                terminalBody.innerHTML = '<span class="terminal-cursor"></span>';
+            }
+
+            const log = terminalLogs[logIndex];
+            const timestamp = new Date().toLocaleTimeString('en-US', { hour12: false });
+            const line = document.createElement('div');
+            line.className = 'terminal-line';
+            line.innerHTML = `<span class="timestamp">[${timestamp}]</span><span class="prefix">AI></span><span class="${log.type}">${log.text}</span>`;
+
+            terminalBody.insertBefore(line, terminalBody.lastElementChild);
+
+            // Keep only last 6 lines
+            const lines = terminalBody.querySelectorAll('.terminal-line');
+            if (lines.length > 6) {
+                lines[0].remove();
+            }
+
+            logIndex++;
+        }
+
+        // Add initial logs
+        addTerminalLog();
+        setTimeout(addTerminalLog, 500);
+        setTimeout(addTerminalLog, 1000);
+
+        // Continue adding logs
+        setInterval(addTerminalLog, 2500);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
